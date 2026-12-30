@@ -1,0 +1,11 @@
+.env
+.puppetmaster/
+logs/
+paused/
+output/
+demo/
+__pycache__/
+*.csv
+.key/
+*.private.json
+slack-form.txt

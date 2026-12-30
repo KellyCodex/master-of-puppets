@@ -1,0 +1,98 @@
+{"bots": [
+{
+ "id": "threat-bot",
+ "name": "Threat Bot",
+ "owner": "Kelly",
+ "purpose": "Matches new CVEs to a tech stack and posts what to fix in Slack",
+ "log": {
+  "kind": "daily"
+ },
+ "allowed_actions": [],
+ "needs_approval": [],
+ "sensitive": false,
+ "review_by": "2027-03-31",
+ "runs": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "at": "07:30"
+ },
+ "risks": [
+  {"risk": "It silently stops, so an exploited CVE is missed", "severity": "high", "control": "Alert when the weekday post is over an hour late, or ran without reaching Slack", "person": "Finds out why, then starts it from Manage bots", "fails_if": ["missed_run", "failed_run"]},
+  {"risk": "Its keys are stolen", "severity": "critical", "control": "Alert if a key is outside .env, in git, in a synced folder, or readable by others", "person": "Replaces the key at once, and every 90 days", "fails_if": ["key_exposed", "key_unsafe"]},
+  {"risk": "Someone changes its code, packages or schedule", "severity": "critical", "control": "Every change is flagged until approved, and packages are checked for known malware", "person": "Reviews and approves each change", "fails_if": ["code_changed", "package_changed", "package_altered", "package_malicious", "task_hijacked"]},
+  {"risk": "It gives a wrong version or a wrong fix", "severity": "medium", "control": "The alert only recommends, and it says when a check didn't run", "person": "Confirms the fix with the vendor before patching", "fails_if": ["partial_run"]},
+  {"risk": "The wrong person opens a client's CISO summary", "severity": "high", "control": "The button can be limited to named Slack IDs", "person": "Sets the CISO's Slack ID during setup", "fails_if": []},
+  {"risk": "The CISO sends a brief that says more than is known", "severity": "high", "control": "The page reminds them to check the response and costs before sending", "person": "Edits the draft and has legal check it", "fails_if": []}
+ ]},
+{
+ "id": "evidence-bot",
+ "name": "Evidence Bot",
+ "owner": "Kelly",
+ "purpose": "Reads Okta and AWS logs to work out whether someone got in",
+ "log": {
+  "kind": "cases"
+ },
+ "allowed_actions": [],
+ "needs_approval": [],
+ "sensitive": true,
+ "review_by": "2027-03-31",
+ "risks": [
+  {"risk": "Evidence is changed after it's collected", "severity": "high", "control": "This checks every file against its fingerprint, separately from Evidence Bot", "person": "Finds out who touched it and gets a fresh copy", "fails_if": ["evidence_changed"]},
+  {"risk": "The custody record is edited to hide something", "severity": "high", "control": "Each line is sealed to the one before it, and this remembers how long the record was", "person": "Compares it with a backup", "fails_if": ["custody_broken"]},
+  {"risk": "It misses a break-in and people relax", "severity": "high", "control": "The report never says all clear, and lists what the logs can't show", "person": "Reads what it can't tell before closing a case", "fails_if": []},
+  {"risk": "Someone changes its code or its rules", "severity": "high", "control": "Every code change is flagged until approved", "person": "Reviews and approves each code change", "fails_if": ["code_changed"]}
+ ]},
+{
+ "id": "ir-paperwork-bot",
+ "name": "IR Paperwork Bot",
+ "owner": "Kelly",
+ "purpose": "Runs incident channels in Slack, copies notes to Jira and drafts post-mortems",
+ "log": {
+  "kind": "incidents"
+ },
+ "allowed_actions": [],
+ "needs_approval": [],
+ "sensitive": true,
+ "review_by": "2027-03-31",
+ "check_in_hours": 24,
+ "risks": [
+  {"risk": "Incident notes never reach the ticket, so evidence is lost", "severity": "high", "control": "Alert when notes haven't synced for an hour, or the bot stops for 15 minutes with an incident open", "person": "Starts the bot again, or copies the notes over by hand", "fails_if": ["bot_stopped", "notes_stuck", "notes_lost"]},
+  {"risk": "It isn't running when an incident starts", "severity": "high", "control": "It reports in every 30 seconds. Flagged after a day of silence", "person": "Starts it, or pauses it here if it's off on purpose", "fails_if": ["missed_check_in", "bot_stopped"]},
+  {"risk": "The AI writes something wrong in a status report or post-mortem", "severity": "high", "control": "Stakeholders see nothing until a named person taps Share", "person": "Reads and corrects the draft before sharing", "fails_if": ["share_unrecorded"]},
+  {"risk": "A password or private detail ends up in Jira or the AI", "severity": "high", "control": "Common secrets are removed before anything is saved or sent", "person": "Starts sensitive messages with //", "fails_if": []},
+  {"risk": "Post-mortems are drafted but never reviewed", "severity": "medium", "control": "Flagged after 7 days without a finished review", "person": "Holds the review, then taps Review done", "fails_if": ["review_waiting"]},
+  {"risk": "Its keys are stolen", "severity": "critical", "control": "Alert if a key is outside .env, in git, in a synced folder, or readable by others", "person": "Replaces the key at once, and every 90 days", "fails_if": ["key_exposed", "key_unsafe"]},
+  {"risk": "Text copied from an attacker tricks the AI", "severity": "medium", "control": "The AI has no tools and can only write drafts", "person": "Checks each draft against the notes", "fails_if": []},
+  {"risk": "Someone changes its code or packages", "severity": "critical", "control": "Every change is flagged until approved, and packages are checked for known malware", "person": "Reviews and approves each change", "fails_if": ["code_changed", "package_changed", "package_altered", "package_malicious"]}
+ ]},
+{
+ "id": "mom-ops-bot",
+ "name": "mom-ops-bot",
+ "owner": "Kelly",
+ "purpose": "Turns family email into calendar events, reminders and birthday cards",
+ "log": {
+  "kind": "sheet"
+ },
+ "check_in_hours": 192,
+ "max_actions_per_hour": 10,
+ "allowed_actions": [],
+ "needs_approval": [
+  "test",
+  "email",
+  "cardly_order"
+ ],
+ "allowed_destinations": [],
+ "sensitive": true,
+ "review_by": "2027-03-31",
+ "risks": [
+  {"risk": "It emails someone outside the family without permission", "severity": "critical", "control": "An Approve tap in Telegram, tied to a hash of the exact message", "person": "Reads the recipient and message, then taps Approve or Reject", "fails_if": ["approval_bypass", "unlisted_action"]},
+  {"risk": "It spends money on cards nobody wanted", "severity": "high", "control": "Every order needs an Approve tap, and prepaid credit caps the total", "person": "Checks the name, message and cost", "fails_if": ["approval_bypass"]},
+  {"risk": "A malicious email tricks the AI into doing something", "severity": "high", "control": "The AI can only return data, and senders must be trusted and proven real", "person": "Reviews quarantined mail", "fails_if": ["unlisted_action"]},
+  {"risk": "Its audit log is altered to hide something", "severity": "high", "control": "Alert if rows disappear between downloads", "person": "Compares the log with the sheet's version history", "fails_if": ["log_edited"]}
+ ]}
+]}

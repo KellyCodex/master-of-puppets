@@ -1,0 +1,28 @@
+{
+  "display_information": {
+    "name": "Master of Puppets",
+    "description": "Watches the other bots, and stops them",
+    "background_color": "#0a0a0c"
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "Master of Puppets",
+      "always_online": false
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "chat:write"
+      ]
+    }
+  },
+  "settings": {
+    "interactivity": {
+      "is_enabled": true
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false
+  }
+}
