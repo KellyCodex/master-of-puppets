@@ -1,5 +1,7 @@
 <img src="docs/banner.svg" alt="Master of Puppets. Someone has to watch the bots." width="100%">
 
+[![Tests](https://github.com/KellyCodex/master-of-puppets/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/KellyCodex/master-of-puppets/actions/workflows/tests.yml)
+
 One place to watch and control all your bots. It checks that each one is alive and only doing what it's allowed to do, and that a person really approved the risky things.
 
 ![Slack alert about three problem bots. One shows "Stopped by @Kelly", and another has a Stop button](docs/slack-alert.png)
